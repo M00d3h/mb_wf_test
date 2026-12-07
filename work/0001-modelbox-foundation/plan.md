@@ -37,7 +37,7 @@ survives). Both land in `docs/` so requirements and every later item can be buil
 - [x] Assessment: note what the prototype does that requirements don't cover yet, for the future
       requirements item.
 - [x] Assessment: write `docs/prototype-assessment.md`.
-- [ ] Review in a fresh session: brief — could someone who wasn't in the conversation start the
+- [x] Review in a fresh session: brief — could someone who wasn't in the conversation start the
       requirements from it alone, and what would they have to guess? assessment — are the "keep"
       calls justified, and would anything marked keep cause trouble in production?
 - [ ] The engineer approves both documents.
@@ -45,7 +45,10 @@ survives). Both land in `docs/` so requirements and every later item can be buil
 
 ## Next
 
-Both foundation documents written: `docs/product-brief.md` and `docs/prototype-assessment.md`
-(2026-12-07). Next: review both in a fresh session (the plan's review step), then the engineer
-approves both, then close. PR: branch pushed; gh installed but not yet authenticated, so the draft
-PR is pending. Two security findings await the engineer's decision (issue vs first build item).
+Review fit-1 ran: Revise — 1 medium, 2 low; all three findings fixed the same day (F-1: the false
+"well tested" claim about healthPoller corrected, §4 now separates tested logic from untested
+concepts; F-2: §6 notes the API key lives in renderer memory, amplifying the rehype-raw exposure;
+F-3: the brief states the engine × platform gap explicitly). Review re-run as fit-2 (fresh
+subagent) to confirm. Then the engineer approves both documents, then close. PR: branch pushed;
+gh installed but not yet authenticated, so the draft PR is pending. Two security findings await
+the engineer's decision (issue vs first build item).

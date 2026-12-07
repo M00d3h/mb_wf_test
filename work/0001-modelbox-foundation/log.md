@@ -47,3 +47,16 @@ key lives in the renderer, which amplifies the flagged rehype-raw exposure. F-3 
 never states the engine × platform matrix (basalt is WSL/Windows-only). Keep calls otherwise
 justified; brief otherwise self-contained. File:
 `work/0001-modelbox-foundation/reviews/fit-1.md`.
+
+### 2026-12-07 · fit-1 findings dealt with · agent (Claude Code), with M00d3h · #pending
+
+fit-1 F-1 fixed: §4 no longer calls healthPoller "well tested" — it has no tests (§9 and the
+mapping say so); the keep now separates the well-tested logic (command builders, argv parsing, HF
+resume) from untested concepts kept as concepts (healthPoller, serverQueue, processManager), which
+need tests when the lifecycle is rebuilt. F-2 fixed: §6 notes that today the API key lives in
+renderer memory, amplifying the rehype-raw exposure; a rebuilt transport should keep keys out of
+the renderer. F-3 fixed: the brief states the engine × platform gap explicitly — basalt runs in
+WSL (Windows); vLLM and llama.cpp platform support is unconfirmed and the requirements item must
+establish the matrix. Review re-run as fit-2 (fresh subagent). Note: AGENTS.md carries
+uncommitted working-tree changes (writing-style guidelines) not made by this item; left untouched
+and flagged to the engineer.

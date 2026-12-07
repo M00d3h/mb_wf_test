@@ -45,6 +45,9 @@ explains the prototype's defect and what must be rebuilt to earn this.
 
 - **Platforms**: Windows, macOS, Linux — build the Windows version first.
 - **Engines for now**: basalt, vLLM, llama.cpp.
+- **Engine × platform**: basalt runs in WSL — Windows. How vLLM and llama.cpp map to macOS/Linux
+  is unconfirmed; the requirements item must establish the engine × platform matrix (open
+  question 1).
 - **UI fidelity**: production stays as close as possible to the current prototype UI — heavily
   refined by the engineer.
 - **Keeps decided**: the MCP integration; `tui/` kept as a prototype (quarantined).
