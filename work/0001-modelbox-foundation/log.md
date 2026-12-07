@@ -60,3 +60,18 @@ WSL (Windows); vLLM and llama.cpp platform support is unconfirmed and the requir
 establish the matrix. Review re-run as fit-2 (fresh subagent). Note: AGENTS.md carries
 uncommitted working-tree changes (writing-style guidelines) not made by this item; left untouched
 and flagged to the engineer.
+
+### 2026-12-07 · review fit-2 · fresh-session reviewer (Claude Code) · #pending
+
+Re-ran the fit review after the fit-1 fixes. All three fit-1 findings verified dealt with at the
+root cause against the prototype code: F-1 — healthPoller is no longer "well tested" (no test
+exists anywhere in `src/__tests__/`; the keep is now an untested-concept keep matching §9, and
+every file still called well-tested has a test); F-2 — §6 now notes the renderer-held API key
+(transport.ts sets the Authorization header in renderer code) and its interaction with the
+rehype-raw exposure; F-3 — the brief states the engine × platform gap explicitly. Re-check of both
+documents under the plan's review step: the brief is self-contained for starting requirements (the
+"free desktop app" guess was stated and stood uncorrected); the assessment's keep calls are
+justified and nothing marked keep would ship a known production problem. Verdict: **Pass** — 1 low
+(the brief's new Engine × platform bullet points to "open question 1", which is basalt's API
+surface, not the vLLM/llama.cpp platform matrix). File:
+`work/0001-modelbox-foundation/reviews/fit-2.md`.
