@@ -19,13 +19,13 @@ survives). Both land in `docs/` so requirements and every later item can be buil
 
 ## Steps
 
-- [ ] Brief: interview the engineer — who it's for, the problem it solves, what they do today
+- [x] Brief: interview the engineer — who it's for, the problem it solves, what they do today
       instead, what success looks like, what's definitely out, constraints. Notes in `brief.md`.
       Their 2026-12-07 notes answer "what it was built for"; keep going until you could pitch it
       back to them.
-- [ ] Brief: state the guess at what kind of product this is, so the engineer can correct it
+- [x] Brief: state the guess at what kind of product this is, so the engineer can correct it
       early. Everything later is sized to this.
-- [ ] Brief: write `docs/product-brief.md`: one page. Who, problem, what it does, what it doesn't,
+- [x] Brief: write `docs/product-brief.md`: one page. Who, problem, what it does, what it doesn't,
       what success looks like, constraints, open questions. The engineer's own words for things
       that matter. UI fidelity is a stated constraint.
 - [x] Assessment: read the prototype code (not run, per the engineer). For each technology and
@@ -45,8 +45,7 @@ survives). Both land in `docs/` so requirements and every later item can be buil
 
 ## Next
 
-Assessment written: `docs/prototype-assessment.md` (2026-12-07). Brief interview: round 1 done,
-notes in `brief.md`; waiting on the engineer to confirm the pitch-back and clarify "basalt" (the
-WSL engine — name unconfirmed), then write `docs/product-brief.md`. Once both documents exist:
-review them in a fresh session, then the engineer approves. PR: branch pushed; gh installed but
-not yet authenticated, so the draft PR is pending.
+Both foundation documents written: `docs/product-brief.md` and `docs/prototype-assessment.md`
+(2026-12-07). Next: review both in a fresh session (the plan's review step), then the engineer
+approves both, then close. PR: branch pushed; gh installed but not yet authenticated, so the draft
+PR is pending. Two security findings await the engineer's decision (issue vs first build item).

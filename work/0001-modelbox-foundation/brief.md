@@ -53,3 +53,23 @@ production app is built in Rust instead of Electron.
    the name of the tool they run in WSL, an in-house wrapper, or a slip for something else? The
    brief and the assessment's engine list need the real name.
 2. Confirm the pitch-back and the product-kind guess.
+
+## 2026-12-07 · round 2 — clarifications, interview closed
+
+Engineer, as received:
+
+> for rust i meant for the app not the tui, basalt is an inference engine i use it in wsl in
+> /sabrent/basalt the v0.70 one
+
+- **basalt resolved:** an inference engine the engineer runs in WSL, at `/sabrent/basalt`, the
+  v0.70 one. Not llama.cpp, not vLLM; the prototype doesn't integrate it, so basalt support is
+  net-new work for the requirements item to scope. Still open: its API surface (how ModelBox
+  should launch and talk to it) and whether it's a public project or a personal build — recorded
+  as open question 1 in `docs/product-brief.md`.
+- **Rust clarified:** the rewrite consideration is for the app (Electron replacement), not the
+  TUI. Consistent with `docs/prototype-assessment.md` open decision 1; nothing changes.
+- **Product-kind guess** (round 1, step 2): "a free, cross-platform desktop app for people who
+  run language models on their own hardware — built for public release, Windows first" — stated,
+  not corrected; stands.
+- **Pitch-back** (round 1): presented; not contradicted — the only reply was the clarification
+  above. Interview closed; `docs/product-brief.md` written from rounds 1–2.

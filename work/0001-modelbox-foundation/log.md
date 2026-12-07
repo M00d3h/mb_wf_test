@@ -23,3 +23,16 @@ command injection `vllmCommandBuilder.ts:496,635`; rehype-raw on untrusted HF RE
 `HfReadmeMarkdown.tsx:117`) — engineer decides issue vs first build item. gh is now installed but
 not authenticated; the draft PR is still pending. Brief steps remain open: "basalt" clarification
 and pitch-back confirmation.
+
+### 2026-12-07 · brief written · agent (Claude Code), with M00d3h · #pending
+
+`docs/product-brief.md`: one page — who (public release), problem (engines and configs juggled by
+hand), what it does (configs/switch/launch, HF download and management, chat, server monitoring;
+Windows first), success (reliability of config persistence, the engineer's words), constraints
+(three platforms, Windows first; engines basalt/vLLM/llama.cpp; UI fidelity; MCP and tui keeps),
+open questions (basalt's API surface, scope boundaries, the llamafront rename, Rust-vs-Electron).
+Interview closed: round 2 clarified basalt — an inference engine the engineer runs in WSL at
+`/sabrent/basalt`, the v0.70 one; the prototype doesn't integrate it, so its support is net-new
+work for requirements to scope — and that the Rust idea is for the app, not the TUI. The
+product-kind guess stood uncorrected. Notes in `brief.md`. Next: review both documents in a fresh
+session.
