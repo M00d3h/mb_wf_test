@@ -85,3 +85,14 @@ platform bullet's "(open question 1)" pointer misdirected — question 1 covers 
 surface only) fixed by folding the engine × platform matrix into open question 1, so the pointer
 leads somewhere real. No rerun: nothing significant changed. Both documents are ready for the
 engineer's approval; then close — only a person runs `/close-item`.
+
+### 2026-12-07 · tui decision revised · engineer (M00d3h), recorded by agent · #pending
+
+After fit-2 passed, the engineer revised the tui decision: not quarantined — the TUI is a very
+early version and will be actively finished in this project after the app is rebuilt. Updated:
+assessment §7 and its verdict row (keep: finish it after the app rebuild; the drift, zero-test and
+layout notes kept as planning considerations for that future work), open decision 3 resolved, the
+requirements-gap list gained a TUI line, and a stale "basalt name unconfirmed" note corrected
+(round 2 confirmed it); product-brief "what it doesn't do" and the keeps line updated. Round 3
+recorded in `brief.md`. No review rerun: this is the engineer's decision, recorded, not a factual
+correction — a re-review is available on request.

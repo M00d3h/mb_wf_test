@@ -50,4 +50,5 @@ the pointer in the F-3 fix misdirected; fixed by folding the engine × platform 
 question 1; no rerun, nothing significant changed). Both documents are ready for the engineer's
 approval; then close — only a person runs `/close-item`. PR: branch pushed; gh installed but not
 yet authenticated, so the draft PR is pending. Two security findings await the engineer's decision
-(issue vs first build item).
+(issue vs first build item). The tui decision was revised by the engineer after fit-2 (finish it
+after the app rebuild); assessment and brief updated — see log.

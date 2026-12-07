@@ -29,9 +29,9 @@ so the work is hand-run commands and scattered files, and mistakes are expensive
 
 ## What it doesn't do
 
-The engineer named nothing as definitely out ("nothing in particular"). A public release will need
-scope boundaries; the requirements item should force them — for example, whether the TUI is in
-scope at all (it is kept as a quarantined prototype; see `docs/prototype-assessment.md` §7).
+The engineer named nothing as definitely out ("nothing in particular"). The TUI is in scope — an
+early version to be finished after the app rebuild (`docs/prototype-assessment.md` §7). A public
+release will still need scope boundaries; the requirements item should force them.
 
 ## What success looks like
 
@@ -50,7 +50,8 @@ explains the prototype's defect and what must be rebuilt to earn this.
   question 1).
 - **UI fidelity**: production stays as close as possible to the current prototype UI — heavily
   refined by the engineer.
-- **Keeps decided**: the MCP integration; `tui/` kept as a prototype (quarantined).
+- **Keeps decided**: the MCP integration; `tui/` — kept, and to be actively finished after the
+  app rebuild (revised by the engineer 2026-12-07).
 - **Open implementation question**: the engineer is considering rebuilding the app in Rust instead
   of Electron for performance — for the app, not the TUI. The product's shape doesn't change; the
   decision belongs to a later architecture item (`docs/prototype-assessment.md`, open decision 1).

@@ -6,7 +6,9 @@ Item 0001 · written 2026-12-07 · agent (Claude Code) with M00d3h · branch `fe
 
 **Method.** The code was read, not run — the engineer's decision (`work/0001-modelbox-foundation/inputs/engineer-notes.md`). Three mapping passes feed this document — main process and persistence, renderer and UI, tui/build/tests/debris — kept as received under `work/0001-modelbox-foundation/mapping/`. Claims cite paths; the mapping reports carry the detail.
 
-**Decisions already made by the engineer** (`inputs/engineer-notes.md`): the UI stays as close as possible to the current implementation; the MCP integration keeps; `tui/` keeps as a prototype.
+**Decisions already made by the engineer** (`inputs/engineer-notes.md`, revised in `brief.md`
+round 3): the UI stays as close as possible to the current implementation; the MCP integration
+keeps; `tui/` keeps — and will be actively finished after the app rebuild.
 
 **Status.** These are proposals. The fresh-session review (plan step) checks them; the engineer's approval makes them final.
 
@@ -27,7 +29,7 @@ Item 0001 · written 2026-12-07 · agent (Claude Code) with M00d3h · branch `fe
 | Renderer look (CSS, constants, fonts, keyframes) | **Keep** | The refined UI — extract, don't rewrite |
 | Renderer structure (pages, stores, component pairs) | **Rebuild** | Monoliths, diverged llama/vLLM pairs, no focus traps |
 | Renderer security + offline gaps | **Replace / fix** | rehype-raw XSS surface; fonts and icons fetched at runtime |
-| `tui/` | **Keep (quarantine)** | Inert and tracked; don't maintain it — decide where it lives |
+| `tui/` | **Keep — finish it later** | An early version; the engineer will build it further after the app rebuild |
 | Build / packaging | **Rebuild** | Demo-grade: no CI, no signing, no real auto-update, no Linux target |
 | Tests | **Keep shape, fill gaps** | Pure logic covered; side effects, IPC and UI are not |
 | Root debris | **Discard / relocate** | Cleanup is a later item, not this one |
@@ -89,11 +91,16 @@ The engineer refined this UI heavily and wants production as close as possible t
 - Dead dependencies (9 unused Radix packages, `class-variance-authority`, `@testing-library/react`/`jest-dom`/`user-event`/`msw` with zero imports), dead assets, the `ErrorBoundary.tsx` copied-from-another-template theming (renders wrong in light mode), the three colliding floating panels (all pinned `fixed bottom-4 right-2 z-[200]`, no collision management), and the `StreamingText.tsx` typewriter whose timer chain is never cleared on unmount.
 - i18n is absent (hardcoded English) — fine for now; note it for the requirements item rather than build it now.
 
-## 7. `tui/` — **Keep as quarantine** (the engineer's decision), with a placement note
+## 7. `tui/` — **Keep: finish it after the app rebuild** (the engineer's decision, revised 2026-12-07)
 
 A complete standalone terminal frontend in **Python + Textual** (~5,750 LOC, 12 modules, `modelbox_prototype/tui/`), all tracked, imports cleanly (verified by the mapper), zero tests, zero packaging. It is an orphan from the shipped app: `tui_plan.md` planned a PyInstaller binary bundled at `resources/tui/modelbox-tui.exe` (phase P6) — never executed; nothing in `src/`, `package.json` or `electron-builder.yml` references it. It opens the **same SQLite file** as the GUI and deliberately mirrors backend behaviour by hand (`transport.py` "mirrors transport.ts exactly", `app.py` "mirrors processManager.ts exactly").
 
-Keeping it is cheap — it's inert and doesn't affect the Electron build. But "keep" should mean **quarantine, not maintain**: it is a third hand-maintained implementation of the same backend logic and will silently drift; a Rust rewrite would make it a fourth unless it's explicitly retired. Two honest options for the engineer: move it out of the Electron tree (repo-root `archive/tui/` or `prototype/tui/`) so the separation is honest, or retire it formally. Note `tui_plan.md`'s file structure diverges from what shipped, and `__pycache__` holds stale bytecode for a deleted `chat_panel` module.
+The engineer's decision, revised 2026-12-07 (`brief.md` round 3): the TUI is **not quarantined**. It is a very early version, and the engineer wants to finish building it in this project **after the app is rebuilt**. What follows:
+
+- **Sequencing:** it is future work — after the app rebuild. When it becomes an item it will need its own plan; today it has zero tests, no packaging, and a plan (`tui_plan.md`) whose file structure diverges from what shipped.
+- **Drift:** the TUI hand-mirrors backend behaviour and opens the same SQLite file. If the app is rebuilt — especially in Rust — the TUI's mirrored logic must track the rebuilt backend; whoever finishes it should plan for that, or move toward shared logic between app and TUI.
+- **Layout:** it sits inside the Electron project tree, where npm/tsc/vitest ignore it but readers may assume it's part of the build. Staying put or moving to a top-level directory is a layout decision for when it becomes active work.
+- `__pycache__` holds stale bytecode for a deleted `chat_panel` module — harmless, worth clearing when it becomes active.
 
 ## 8. Build / packaging — **Rebuild** (demo-grade today)
 
@@ -131,13 +138,14 @@ Full inventory with tracked/untracked status and per-file verdicts: `mapping/bui
 - **Runtime manager**: download llama.cpp runtimes per platform at first run.
 - **MCP**: server registry, tools, permissions (always-allow).
 - **Settings / shell**: theme, font size, data dirs, HF token, Claude Code integration, update check; first-run wizard; light/dark themes; keyboard list navigation.
-- **Engine question**: the engineer names **basalt** as a WSL engine alongside vLLM and llama.cpp — the prototype integrates only llama.cpp and vLLM. If basalt is a real third engine (name unconfirmed — see `brief.md`), its integration is net-new work for requirements to scope.
+- **Engine question**: the engineer names **basalt** as a WSL engine alongside vLLM and llama.cpp — the prototype integrates only llama.cpp and vLLM, so basalt support is net-new work for requirements to scope (`brief.md` round 2: an inference engine run in WSL at `/sabrent/basalt`, the v0.70 one; its API surface and whether it's a public project or a personal build are open questions).
+- **TUI**: an early Python/Textual version; the engineer will finish it in this project after the app rebuild (§7) — requirements should cover it as later scope.
 - **Quality constraints the prototype fails today**: config persistence reliability (the engineer's success criterion — §2–3), the two security findings (§4, §6), offline fonts/icons (§6), API-key survival across restarts (§4).
 
 ## Open decisions for the engineer (not this item)
 
 1. **Rust vs Electron.** The engineer is considering a Rust rewrite for performance (`inputs/engineer-notes.md`). Signals both ways (`mapping/build-tui-debris.md` §2): *easier* — only two true native deps (better-sqlite3 → rusqlite, keytar → keyring/windows-sys), the backend is already a clean layer, `tui/` reads as a portable behavioural spec of it, sharp/canvas can be dropped; *harder* — the renderer is ~60% of the code (36,359 LOC in `src/`, 92 renderer files) and a Rust rewrite doesn't touch it — you'd still need a UI shell (Tauri? webview?) or a full React replacement; WSL path/UNC logic is pervasive; runtime download/verify is a big surface. This item decides nothing; the rewrite belongs to a later architecture item. Note the keep-list above is mostly logic, contract and look — all shell-portable, and the UI-fidelity goal is independent of the shell.
 2. **llamafront → ModelBox rename** and the data-migration path for existing prototype users (§2).
-3. **Where `tui/` lives** — quarantine location or formal retirement (§7).
+3. **Where `tui/` lives** — resolved 2026-12-07: it stays and will be actively finished after the app rebuild (§7); the repo-layout question moves to that future work.
 4. **WSL networking** — `ip_proposed_changes.md` proposes showing the Windows LAN IP instead of the WSL2 NIC IP via a `connectionHost` field plus `netsh` port-forwarding; unimplemented, and any rewrite must resolve it.
 5. **The two security findings** — WSL command injection (`vllmCommandBuilder.ts:496,635`) and rehype-raw on untrusted HF READMEs (`HfReadmeMarkdown.tsx:117`): record in `work/issues/` now, or fold into the first build item. The engineer decides.

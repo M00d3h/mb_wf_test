@@ -73,3 +73,17 @@ Engineer, as received:
   not corrected; stands.
 - **Pitch-back** (round 1): presented; not contradicted — the only reply was the clarification
   above. Interview closed; `docs/product-brief.md` written from rounds 1–2.
+
+## 2026-12-07 · round 3 — tui decision revised (after fit-2 passed)
+
+Engineer, as received:
+
+> good just one thing the tui wont be quarantined the tui is a very early version and i want to
+> actually finsih building it in this project after the app is rebuilt
+
+- **tui/ revised:** not quarantined. The TUI is a very early version; the engineer wants to finish
+  building it in this project **after the app is rebuilt**. It is in scope as later work.
+  Assessment §7 and its verdict row updated; open decision 3 resolved; product-brief "what it
+  doesn't do" and the keeps line updated. The assessment's drift note stands as a planning
+  consideration for that future work (the TUI hand-mirrors backend logic; a rebuilt app —
+  especially in Rust — must be tracked by it, or logic shared).
