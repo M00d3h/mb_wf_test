@@ -45,5 +45,11 @@ survives). Both land in `docs/` so requirements and every later item can be buil
 
 ## Next
 
-Brief interview: first batch of questions put to the engineer 2026-12-07 (see log). Assessment
-code reading can start in parallel once the interview is under way.
+Brief interview: round 1 done, notes in `brief.md`. Waiting on the engineer to confirm the
+pitch-back and clarify "basalt" (the WSL engine — name unconfirmed). Then write
+`docs/product-brief.md`. Assessment: code mapping started 2026-12-07 with three parallel Explore
+agents (main process and config persistence — including the reported config-rollback defect;
+renderer and UI; tui, build/packaging and root debris). Synthesis into
+`docs/prototype-assessment.md` when their reports land. PR: branch pushed; gh installed but not
+yet authenticated, so the draft PR is pending — the engineer can open it manually or authenticate
+gh.
