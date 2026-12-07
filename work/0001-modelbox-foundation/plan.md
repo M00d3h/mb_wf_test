@@ -28,15 +28,15 @@ survives). Both land in `docs/` so requirements and every later item can be buil
 - [ ] Brief: write `docs/product-brief.md`: one page. Who, problem, what it does, what it doesn't,
       what success looks like, constraints, open questions. The engineer's own words for things
       that matter. UI fidelity is a stated constraint.
-- [ ] Assessment: read the prototype code (not run, per the engineer). For each technology and
+- [x] Assessment: read the prototype code (not run, per the engineer). For each technology and
       each area — main/db, main/ipc, main/services, main/utils, preload, renderer, shared,
       `__tests__`, tui, build/packaging — decide keep / rebuild / replace and why, citing file
       paths and function names. Already decided by the engineer: UI style keeps as-is, MCP keeps,
       tui keeps as a prototype. Separate shortcuts taken for speed from bad choices. No estimates
       or timelines.
-- [ ] Assessment: note what the prototype does that requirements don't cover yet, for the future
+- [x] Assessment: note what the prototype does that requirements don't cover yet, for the future
       requirements item.
-- [ ] Assessment: write `docs/prototype-assessment.md`.
+- [x] Assessment: write `docs/prototype-assessment.md`.
 - [ ] Review in a fresh session: brief — could someone who wasn't in the conversation start the
       requirements from it alone, and what would they have to guess? assessment — are the "keep"
       calls justified, and would anything marked keep cause trouble in production?
@@ -45,11 +45,8 @@ survives). Both land in `docs/` so requirements and every later item can be buil
 
 ## Next
 
-Brief interview: round 1 done, notes in `brief.md`. Waiting on the engineer to confirm the
-pitch-back and clarify "basalt" (the WSL engine — name unconfirmed). Then write
-`docs/product-brief.md`. Assessment: code mapping started 2026-12-07 with three parallel Explore
-agents (main process and config persistence — including the reported config-rollback defect;
-renderer and UI; tui, build/packaging and root debris). Synthesis into
-`docs/prototype-assessment.md` when their reports land. PR: branch pushed; gh installed but not
-yet authenticated, so the draft PR is pending — the engineer can open it manually or authenticate
-gh.
+Assessment written: `docs/prototype-assessment.md` (2026-12-07). Brief interview: round 1 done,
+notes in `brief.md`; waiting on the engineer to confirm the pitch-back and clarify "basalt" (the
+WSL engine — name unconfirmed), then write `docs/product-brief.md`. Once both documents exist:
+review them in a fresh session, then the engineer approves. PR: branch pushed; gh installed but
+not yet authenticated, so the draft PR is pending.
