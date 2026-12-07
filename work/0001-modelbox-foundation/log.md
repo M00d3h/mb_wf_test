@@ -36,3 +36,14 @@ Interview closed: round 2 clarified basalt — an inference engine the engineer 
 work for requirements to scope — and that the Rust idea is for the app, not the TUI. The
 product-kind guess stood uncorrected. Notes in `brief.md`. Next: review both documents in a fresh
 session.
+### 2026-12-07 · review fit-1 · fresh-session reviewer (Claude Code) · #pending
+
+Reviewed `docs/product-brief.md` and `docs/prototype-assessment.md` for fit (the plan's review
+step: brief — could a newcomer start requirements from it alone; assessment — are the keep calls
+justified, would any keep cause trouble in production). Verdict: **Revise** — 1 medium, 2 low.
+F-1 (medium): §4 keeps `healthPoller.ts` as "well tested" but it has no tests (contradicts §9 and
+the mapping). F-2 (low): §6 keeps the transport.ts fetch-to-server concept without noting the API
+key lives in the renderer, which amplifies the flagged rehype-raw exposure. F-3 (low): the brief
+never states the engine × platform matrix (basalt is WSL/Windows-only). Keep calls otherwise
+justified; brief otherwise self-contained. File:
+`work/0001-modelbox-foundation/reviews/fit-1.md`.
