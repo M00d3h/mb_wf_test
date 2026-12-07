@@ -75,3 +75,13 @@ justified and nothing marked keep would ship a known production problem. Verdict
 (the brief's new Engine × platform bullet points to "open question 1", which is basalt's API
 surface, not the vLLM/llama.cpp platform matrix). File:
 `work/0001-modelbox-foundation/reviews/fit-2.md`.
+
+### 2026-12-07 · fit-2 findings dealt with · agent (Claude Code), with M00d3h · #pending
+
+fit-2 verdict Pass (1 low): all three fit-1 findings verified dealt with at the root cause against
+the prototype; the brief is self-contained for starting requirements; every keep call justified,
+and nothing marked keep ships a known production problem. The new low (fit-2 F-1: the Engine ×
+platform bullet's "(open question 1)" pointer misdirected — question 1 covers basalt's API
+surface only) fixed by folding the engine × platform matrix into open question 1, so the pointer
+leads somewhere real. No rerun: nothing significant changed. Both documents are ready for the
+engineer's approval; then close — only a person runs `/close-item`.

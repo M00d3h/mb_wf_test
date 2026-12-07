@@ -45,10 +45,9 @@ survives). Both land in `docs/` so requirements and every later item can be buil
 
 ## Next
 
-Review fit-1 ran: Revise — 1 medium, 2 low; all three findings fixed the same day (F-1: the false
-"well tested" claim about healthPoller corrected, §4 now separates tested logic from untested
-concepts; F-2: §6 notes the API key lives in renderer memory, amplifying the rehype-raw exposure;
-F-3: the brief states the engine × platform gap explicitly). Review re-run as fit-2 (fresh
-subagent) to confirm. Then the engineer approves both documents, then close. PR: branch pushed;
-gh installed but not yet authenticated, so the draft PR is pending. Two security findings await
-the engineer's decision (issue vs first build item).
+Reviews done. fit-1: Revise (1 medium, 2 low) — all three fixed the same day. fit-2: Pass (1 low —
+the pointer in the F-3 fix misdirected; fixed by folding the engine × platform matrix into open
+question 1; no rerun, nothing significant changed). Both documents are ready for the engineer's
+approval; then close — only a person runs `/close-item`. PR: branch pushed; gh installed but not
+yet authenticated, so the draft PR is pending. Two security findings await the engineer's decision
+(issue vs first build item).

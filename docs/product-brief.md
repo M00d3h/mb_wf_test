@@ -62,7 +62,8 @@ explains the prototype's defect and what must be rebuilt to earn this.
    vLLM, so basalt support is net-new work for requirements to scope. (The engineer's words: an
    inference engine run in WSL at `/sabrent/basalt`, the v0.70 one — whether it's a public project
    or a personal build is unconfirmed, so docs and the engine list should name it accurately once
-   settled.)
+   settled.) The engine × platform matrix is open with it: basalt is Windows/WSL; how vLLM and
+   llama.cpp map to macOS/Linux is unconfirmed.
 2. **Scope boundaries** for the public release — "nothing in particular" today.
 3. **llamafront → ModelBox rename** — the data-migration path for existing prototype users
    (`docs/prototype-assessment.md`, open decision 2).
