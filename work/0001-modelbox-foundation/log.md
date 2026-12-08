@@ -96,3 +96,10 @@ requirements-gap list gained a TUI line, and a stale "basalt name unconfirmed" n
 (round 2 confirmed it); product-brief "what it doesn't do" and the keeps line updated. Round 3
 recorded in `brief.md`. No review rerun: this is the engineer's decision, recorded, not a factual
 correction — a re-review is available on request.
+
+### 2026-12-07 · engineer approval · M00d3h, recorded by agent · #pending
+
+Engineer approved both documents: `docs/product-brief.md` and `docs/prototype-assessment.md`. Plan
+step checked off. Only the close step remains; only a person runs `/close-item`. Still pending
+around it: the draft PR (branch pushed, gh not yet authenticated) and the engineer's decision on
+the two security findings (issue vs first build item).

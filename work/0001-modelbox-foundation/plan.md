@@ -40,15 +40,12 @@ survives). Both land in `docs/` so requirements and every later item can be buil
 - [x] Review in a fresh session: brief — could someone who wasn't in the conversation start the
       requirements from it alone, and what would they have to guess? assessment — are the "keep"
       calls justified, and would anything marked keep cause trouble in production?
-- [ ] The engineer approves both documents.
+- [x] The engineer approves both documents (2026-12-07).
 - [ ] Close.
 
 ## Next
 
-Reviews done. fit-1: Revise (1 medium, 2 low) — all three fixed the same day. fit-2: Pass (1 low —
-the pointer in the F-3 fix misdirected; fixed by folding the engine × platform matrix into open
-question 1; no rerun, nothing significant changed). Both documents are ready for the engineer's
-approval; then close — only a person runs `/close-item`. PR: branch pushed; gh installed but not
-yet authenticated, so the draft PR is pending. Two security findings await the engineer's decision
-(issue vs first build item). The tui decision was revised by the engineer after fit-2 (finish it
-after the app rebuild); assessment and brief updated — see log.
+Approved by the engineer 2026-12-07: `docs/product-brief.md` and `docs/prototype-assessment.md`
+are accepted. Only the close step remains — only a person runs `/close-item`. Still open around
+it: PR pending (branch pushed; gh not yet authenticated), and two security findings await the
+engineer's decision (issue vs first build item).
