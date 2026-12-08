@@ -116,3 +116,11 @@ each became an issue file: `work/issues/0001-wsl-command-injection.md` and
 up. Close approved by M00d3h ("approved - defer", 2026-12-07). Plan state → done.
 PR: gh is now authenticated; the draft PR was opened from the pushed branch and
 marked ready per closing step 4. Not merged — the engineer merges.
+
+### 2026-12-08 · merge · agent executed on M00d3h's explicit instruction · #pending
+
+M00d3h, the item's owner, explicitly directed the agent to merge PR #1 (squash), waiving the
+handbook rule that the agent never merges. Recorded here so the exception is visible in the
+item's history. If the agent-merges policy is to change permanently, `handbook/work-items.md`
+and `CONTRIBUTING.md` need amending; until then this stands as a one-off, owner-directed
+exception.
