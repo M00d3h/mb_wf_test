@@ -1,8 +1,8 @@
 # 0001: modelbox foundation
 
-Template: product-brief + prototype-assessment (merged by the engineer) · Owner: M00d3h · State: planned
+Template: product-brief + prototype-assessment (merged by the engineer) · Owner: M00d3h · State: done
 Contract: none — produces `docs/product-brief.md` and `docs/prototype-assessment.md`; nothing builds on them yet
-PRs: #pending (gh not installed on this machine; branch pushed, PR opened manually)
+PRs: opened from this branch and marked ready at close (2026-12-07); not merged
 
 ## Goal
 
@@ -41,11 +41,12 @@ survives). Both land in `docs/` so requirements and every later item can be buil
       requirements from it alone, and what would they have to guess? assessment — are the "keep"
       calls justified, and would anything marked keep cause trouble in production?
 - [x] The engineer approves both documents (2026-12-07).
-- [ ] Close.
+- [x] Close (approved by M00d3h, 2026-12-07; deferred findings became `work/issues/0001-wsl-command-injection.md` and `work/issues/0001-rehype-raw-hf-readme.md`).
 
 ## Next
 
-Approved by the engineer 2026-12-07: `docs/product-brief.md` and `docs/prototype-assessment.md`
-are accepted. Only the close step remains — only a person runs `/close-item`. Still open around
-it: PR pending (branch pushed; gh not yet authenticated), and two security findings await the
-engineer's decision (issue vs first build item).
+Closed 2026-12-07. Delivered: `docs/product-brief.md` and `docs/prototype-assessment.md`,
+both approved by the engineer after fit-1 (Revise, all fixed) and fit-2 (Pass).
+The two security findings are deferred to `work/issues/` — the first build item
+should pick them up. Awaiting merge on GitHub; the agent never merges. The item
+stays in `work/` until archived to `work/archive/YYYY/` at the next backlog triage.

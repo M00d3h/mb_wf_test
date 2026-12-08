@@ -103,3 +103,16 @@ Engineer approved both documents: `docs/product-brief.md` and `docs/prototype-as
 step checked off. Only the close step remains; only a person runs `/close-item`. Still pending
 around it: the draft PR (branch pushed, gh not yet authenticated) and the engineer's decision on
 the two security findings (issue vs first build item).
+
+### 2026-12-07 · close · approved by M00d3h, executed by agent · #pending
+
+Closing conditions checked (handbook/work-items.md#closing): every step done; fit-1
+(1 medium, 2 low) and fit-2 (1 low) findings all fixed with outcomes recorded;
+quality gates met — fresh-session reviews passed (fit-2: Pass), contract: none,
+engineer approved both documents 2026-12-07; not a parent item. The two security
+findings had no outcome; the engineer said "approved - defer", so per closing step 1
+each became an issue file: `work/issues/0001-wsl-command-injection.md` and
+`work/issues/0001-rehype-raw-hf-readme.md` — the first build item should pick them
+up. Close approved by M00d3h ("approved - defer", 2026-12-07). Plan state → done.
+PR: gh is now authenticated; the draft PR was opened from the pushed branch and
+marked ready per closing step 4. Not merged — the engineer merges.
