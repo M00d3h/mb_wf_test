@@ -139,7 +139,7 @@ Full inventory with tracked/untracked status and per-file verdicts: `mapping/bui
 - **MCP**: server registry, tools, permissions (always-allow).
 - **Settings / shell**: theme, font size, data dirs, HF token, Claude Code integration, update check; first-run wizard; light/dark themes; keyboard list navigation.
 - **Engine question**: the engineer names **basalt** as a WSL engine alongside vLLM and llama.cpp — the prototype integrates only llama.cpp and vLLM, so basalt support is net-new work for requirements to scope (`brief.md` round 2: an inference engine run in WSL at `/sabrent/basalt`, the v0.70 one; its API surface and whether it's a public project or a personal build are open questions).
-- **TUI**: an early Python/Textual version; the engineer will finish it in this project after the app rebuild (§7) — requirements should cover it as later scope.
+- **TUI**: an early Python/Textual version; the engineer will finish it in this project after the app rebuild (§7) — requirements should cover it as later scope. Requirement from the engineer (2026-12-08): the TUI uses **Nerd Font icons**, so it must run in a terminal that supports Nerd Font glyphs — the requirements need to state this as an environment prerequisite (or a fallback when glyphs are unsupported).
 - **Quality constraints the prototype fails today**: config persistence reliability (the engineer's success criterion — §2–3), the two security findings (§4, §6), offline fonts/icons (§6), API-key survival across restarts (§4).
 
 ## Open decisions for the engineer (not this item)
